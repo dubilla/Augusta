@@ -36,7 +36,7 @@ gem 'shakapacker', '10.3.2'
 gem 'devise', '~> 5.0'
 gem 'rake'
 gem 'httparty'
-gem 'mailgun-ruby', '~> 1.4'
+gem 'resend', '~> 1.23'
 gem 'paper_trail', '~> 17.0'
 gem 'pundit'
 # Stage 5b: AA 2.14 → 3.x (latest stable 3-line; railties >= 6.1, so it spans this
