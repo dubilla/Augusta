@@ -38,8 +38,12 @@ Rails.application.configure do
   # config.action_dispatch.x_sendfile_header = 'X-Sendfile' # for Apache
   # config.action_dispatch.x_sendfile_header = 'X-Accel-Redirect' # for NGINX
 
-  # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
-  # config.force_ssl = true
+  # Fly terminates TLS at its proxy; trust it and force HTTPS, HSTS and secure cookies.
+  if ENV['FLY_APP_NAME'].present?
+    config.assume_ssl = true
+    config.force_ssl = true
+    config.ssl_options = { hsts: { expires: 1.day, subdomains: false } }
+  end
 
   # Debug level logs full mail bodies, including password-reset tokens.
   config.log_level = ENV.fetch('RAILS_LOG_LEVEL', 'info').to_sym
@@ -62,7 +66,7 @@ Rails.application.configure do
     timeout: 10
   }
   config.action_mailer.default_url_options = {
-    host: ENV.fetch('APP_HOST', 'augustageorgia.herokuapp.com'),
+    host: ENV.fetch('APP_HOST', 'www.augustapeaches.com'),
     protocol: 'https'
   }
 
