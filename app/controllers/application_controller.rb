@@ -2,7 +2,7 @@ class ApplicationController < ActionController::Base
   include Pundit
   protect_from_forgery
 
-  rescue_from Mailgun::Error, Railgun::Error, with: :mail_delivery_failed
+  rescue_from Resend::Error, with: :mail_delivery_failed
 
   private
 

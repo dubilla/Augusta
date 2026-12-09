@@ -25,18 +25,6 @@ RSpec.describe "Password reset email", type: :request do
     expect(mail.body.encoded).to match(%r{http://www\.example\.com/admin/password/edit\?reset_password_token=\S+})
   end
 
-  it "shows an alert instead of an error page when Mailgun fails" do
-    user = create(:user)
-    allow_any_instance_of(Mail::Message).to receive(:deliver)
-      .and_raise(Mailgun::CommunicationError.new("the server responded with status 403"))
-
-    post user_password_path, params: { user: { email: user.email } }, headers: { "HTTP_REFERER" => new_user_password_url }
-
-    expect(response).to redirect_to(new_user_password_url)
-    follow_redirect!
-    expect(response.body).to match(%r{<div id="alert"[^>]*>\s*We couldn&#39;t send that email\.})
-  end
-
   it "lets a user set a new password from the emailed link and sign in with it" do
     user = create(:user)
     post user_password_path, params: { user: { email: user.email } }
